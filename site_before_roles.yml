@@ -49,7 +49,7 @@
 
   - name: install terraform
     unarchive:
-     src: https://releases.hashicorp.com/terraform/0.12.28/terraform_0.12.28_linux_amd64.zip
+     src: https://releases.hashicorp.com/terraform/1.14.4/terraform_1.14.4_linux_amd64.zip
      dest: /usr/local/bin
      remote_src: yes
      mode: 0755
@@ -90,7 +90,7 @@
 
   - name: start httpd (CentOS)
     tags: apache,centos,httpd
-    service:
+    systemd:
      name: httpd
      state: started
      enabled: yes
@@ -98,7 +98,7 @@
 
   - name: start httpd (AlmaLinux)
     tags: apache,almalinux,httpd
-    service:
+    systemd:
      name: httpd
      state: started
      enabled: yes
@@ -110,7 +110,7 @@
       path: /etc/httpd/conf/httpd.conf
       regexp: '^ServerAdmin'
       line: ServerAdmin somebody@somewhere.net
-    when: ansible_distribution == "CentoOS"
+    when: ansible_distribution == "CentOS"
 
   - name: change email address for admin (AlmaLinux)
     tags: apache,alma,httpd
@@ -123,14 +123,14 @@
 
   - name: restart httpd (Centos)
     tags: apache,Centos,httpd
-    service: 
+    systemd:
       name: httpd
       state: restarted
     when: httpd.changed
 
   - name: restart httpd (AlmaLinux)
     tags: apache,AlmaLinux,httpd
-    service: 
+    systemd:
       name: httpd
       state: restarted
     when: httpd.changed
@@ -151,7 +151,7 @@
     tags: centos,db,mariadb
     dnf:
      name: mariadb
-     state: lastest
+     state: latest
     when: ansible_distribution == "CentOS"
 
   - name: install mariadb package (Ubuntu)

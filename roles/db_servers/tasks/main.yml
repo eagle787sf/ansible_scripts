@@ -2,7 +2,7 @@
   tags: centos,db,mariadb
   dnf:
    name: mariadb
-   state: lastest
+   state: latest
    when: ansible_distribution == "CentOS"
 
 - name: install mariadb package (Ubuntu)
